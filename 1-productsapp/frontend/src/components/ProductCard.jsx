@@ -31,8 +31,25 @@ const ProductCard = ({product}) =>{
     }
     
     const handleUpdateProduct = async (pid,updatedProduct) =>{
-        updateProduct(pid,updatedProduct);
+        const {success,message} = await updateProduct(pid,updatedProduct);
         onClose();
+        if(!success){
+            toast({
+                title: "Error",
+                description: message,
+                status: "error",
+                duration: 3000,
+                isClosable: true
+            })
+        }else{
+            toast({
+                title: "Success",
+                description: "Product updated Successfully",
+                status: "success",
+                duration: 3000,
+                isClosable: true
+            })
+        }
     }
     return (
         <Box
