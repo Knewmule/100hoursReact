@@ -17,7 +17,7 @@ import { Link } from "react-router-dom";
                 sm: "row"
             }}>
         <Text 
-                fontsize={{base: "22", sm: "28"}}
+                fontSize={{base: "22", sm: "28"}}
                 fontWeight={"bold"}
                 textTransform={"uppercase"}
                 textAlign={"center"}
