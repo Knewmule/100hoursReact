@@ -36,7 +36,8 @@ const HomePage = () => {
                   <ProductCard key={product._id}product={product} />
                 ))}
             </SimpleGrid>
-    <Text 
+          {products.length === 0 &&(
+            <Text 
                     fontSize='xl'
                     fontWeight={"bold"}
                     textAlign={"center"}
@@ -49,6 +50,7 @@ const HomePage = () => {
             </Text>
           </Link>
             </Text>
+          )}
       </VStack>
     </Container>
    

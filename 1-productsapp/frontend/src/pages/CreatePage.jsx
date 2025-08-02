@@ -1,5 +1,5 @@
-import { useColorModeValue, Container, VStack,Heading,Box, Input, Button } from '@chakra-ui/react'
-import {useState,useToast} from 'react'
+import { useColorModeValue, Container, VStack,Heading,Box, Input, Button ,useToast} from '@chakra-ui/react'
+import {useState} from 'react'
 import { useProductStore } from '../store/product';
 
 const CreatePage = () => {
@@ -8,7 +8,7 @@ const CreatePage = () => {
         price: "",
         image: ""
     });
-    const toast = useToast;
+    const toast = useToast();
     const {createProduct} = useProductStore();
 
     const handleAddProduct = async () =>{
