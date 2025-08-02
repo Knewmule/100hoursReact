@@ -1,11 +1,12 @@
-import { Box,Image,Text,Heading,HStack,IconButton, useColorModeValue,useToast,useDisclosure, Modal,ModalHeader,ModalBody,ModalOverlay, Input,ModalContent, ModalCloseButton, VStack } from "@chakra-ui/react"
+import { Box,Image,Text,Heading,HStack,Button,IconButton, useColorModeValue,useToast,useDisclosure, ModalFooter,Modal,ModalHeader,ModalBody,ModalOverlay, Input,ModalContent, ModalCloseButton, VStack } from "@chakra-ui/react"
 import { DeleteIcon,EditIcon } from "@chakra-ui/icons";
 import { useProductStore } from "../store/product";
-
+import { useState } from "react";
 const ProductCard = ({product}) =>{
+    const [updatedProduct, setUpdatedProduct] = useState(product)
     const textColor = useColorModeValue("gray.600", "gray.200");
     const bg = useColorModeValue("white","gray.800");
-    const {deleteProduct} = useProductStore();
+    const {deleteProduct,updateProduct} = useProductStore();
     const toast = useToast();
     const {isOpen,onOpen,onClose} = useDisclosure()
     const handleDeleteProduct = async (pid) =>{
@@ -27,6 +28,11 @@ const ProductCard = ({product}) =>{
                 isClosable: true,
             })
         }
+    }
+    
+    const handleUpdateProduct = async (pid,updatedProduct) =>{
+        updateProduct(pid,updatedProduct);
+        onClose();
     }
     return (
         <Box
@@ -60,12 +66,26 @@ const ProductCard = ({product}) =>{
                 <ModalCloseButton />
                     <ModalBody>
                         <VStack spacing={4}>
-                        <Input placeholder='Product Name' name='name' />
-                        <Input placeholder='Price' name='price' />
-                        <Input placeholder='Image URL' name='image' />
+                        <Input placeholder='Product Name' name='name' 
+                        value={updatedProduct.name} 
+                        onChange={(e) => setUpdatedProduct({ ...updatedProduct, name: e.target.value})} />
+                        <Input placeholder='Price' name='price' 
+                        value={updatedProduct.price } 
+                        onChange={(e) => setUpdatedProduct({ ...updatedProduct, price: e.target.value})}/>
+                        <Input placeholder='Image URL' name='image'
+                        value={updatedProduct.image } 
+                        onChange={(e) => setUpdatedProduct({ ...updatedProduct, image: e.target.value})} />
                         </VStack>
                 </ModalBody>
-                
+                <ModalFooter>
+                    <Button colorScheme='blue' mr={3} 
+                    onClick={() => handleUpdateProduct(product._id, updatedProduct)}>
+                        Update
+                    </Button>
+                    <Button variant='ghost' onClick={onClose}>
+                        Cancel
+                    </Button>
+                </ModalFooter>
             </ModalContent>
         </Modal>
         </Box>
