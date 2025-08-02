@@ -1,0 +1,29 @@
+{
+  "name": "100hoursreact",
+  "version": "1.0.0",
+  "description": "100 hours of react boot camp build 23 projects Burak Orkmez on Udemy Extensions  prettier - ctrl shift p in settings format prettier auto import auto remname tag better comments codeium ai coding autocomplete  es7 react redux react-native  eslint go language support prisma svg preview tailwind css intellisense vscode great icons",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon backend/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Knewmule/100hoursReact.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Knewmule/100hoursReact/issues"
+  },
+  "homepage": "https://github.com/Knewmule/100hoursReact#readme",
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mongoose": "^8.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
